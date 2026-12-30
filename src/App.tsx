@@ -12,7 +12,35 @@ import {
   UserPlus,
 } from "lucide-react";
 import { CHURCH, buildChurchVCard, type SocialPlatform } from "./data/church";
+import { HeroCarousel, type CarouselSlide } from "./components/HeroCarousel";
 import { SocialIcon } from "./components/SocialIcons";
+
+const HERO_SLIDES: CarouselSlide[] = [
+  {
+    src: "/grbc.jpg",
+    alt: "Congregation worshipping together at Golden Rule Baptist Church, Alagbado",
+    width: 1400,
+    height: 1000,
+  },
+  {
+    src: "/grbc-2.jpg",
+    alt: "Preaching during service at Golden Rule Baptist Church, Alagbado",
+    width: 1400,
+    height: 936,
+  },
+  {
+    src: "/grbc-4.jpg",
+    alt: "Members rejoicing in praise at Golden Rule Baptist Church, Alagbado",
+    width: 1400,
+    height: 936,
+  },
+  {
+    src: "/grbc-3.jpg",
+    alt: "Worship and prayer at Golden Rule Baptist Church, Alagbado",
+    width: 1400,
+    height: 936,
+  },
+];
 
 const SOCIAL_TILE_THEME: Record<
   SocialPlatform,
@@ -245,20 +273,8 @@ export default function App() {
             </div>
           </div>
 
-          {/* Church Congregation Photo */}
-          <figure className="reveal-2 order-1 m-0 overflow-hidden rounded-[24px] border border-ivory/12 bg-obsidian-soft md:order-2 md:col-span-6">
-            <div className="aspect-[7/5] w-full overflow-hidden">
-              <img
-                src="/grbc.jpg"
-                alt={`Congregation worshipping at ${CHURCH.fullName}`}
-                width={1400}
-                height={1000}
-                fetchPriority="high"
-                decoding="async"
-                className="h-full w-full object-cover object-center"
-              />
-            </div>
-          </figure>
+          {/* Church Photo Carousel */}
+          <HeroCarousel slides={HERO_SLIDES} />
         </section>
 
         {/* Crest & Location Pass Strip */}

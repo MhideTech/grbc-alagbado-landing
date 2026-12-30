@@ -83,6 +83,31 @@
   animation: tileRise 580ms 120ms var(--ease-poster) both;
 }
 
+/* Hero photo carousel */
+.carousel-track {
+  transition: transform 520ms var(--ease-poster);
+  will-change: transform;
+}
+
+.carousel-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.85;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .carousel-nav {
+    opacity: 0;
+  }
+
+  .group:hover .carousel-nav,
+  .group:focus-within .carousel-nav,
+  .carousel-nav:focus-visible {
+    opacity: 1;
+  }
+}
+
 /* Signature credit link — vertical text roll + gold sweep + gliding arrow */
 .professeur-link {
   position: relative;
