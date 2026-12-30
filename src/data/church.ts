@@ -24,7 +24,7 @@ export const CHURCH = {
     "Elysian Event Centre, beside Finecoat paints, Casso Bus-stop, Lagos-Abeokuta expressway, Alagbado, Lagos State.",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Elysian+Event+Centre,+beside+Finecoat+paints,+Casso+Bus-stop,+Lagos-Abeokuta+expressway,+Alagbado,+Lagos+State",
-  email: "grbcamedia@gmail.com",
+  email: "grbcalagbado@gmail.com",
   phones: [
     { display: "+234 816 086 6882", tel: "+2348160866882" },
     { display: "+234 803 940 6869", tel: "+2348039406869" },

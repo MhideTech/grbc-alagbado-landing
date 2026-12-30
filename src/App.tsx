@@ -211,14 +211,14 @@ export default function App() {
         className="mx-auto w-full max-w-[1160px] px-[max(20px,env(safe-area-inset-left,0px))] pr-[max(20px,env(safe-area-inset-right,0px))] pt-7 pb-14 md:pt-12 md:pb-20"
       >
         {/* Monumental Asymmetric Poster Hero */}
-        <section className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-stretch md:gap-6">
-          <div className="reveal-1 flex flex-col justify-between py-2 md:col-span-7 md:py-4 md:pr-4">
+        <section className="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center md:gap-8">
+          <div className="reveal-1 order-2 flex flex-col justify-between py-1 md:order-1 md:col-span-6 md:py-4 md:pr-2">
             <div>
-              <h1 className="m-0 font-display text-[clamp(2.5rem,9vw,4.75rem)] font-extrabold leading-[0.96] tracking-[-0.035em] text-ivory text-balance">
+              <h1 className="m-0 font-display text-[clamp(2.5rem,8.5vw,4.5rem)] font-extrabold leading-[0.96] tracking-[-0.035em] text-ivory text-balance">
                 Golden Rule{" "}
                 <span className="block text-gold">Baptist Church</span>
               </h1>
-              <p className="mt-5 max-w-[38ch] text-[1.1rem] leading-[1.52] text-parchment md:mt-6 md:text-[1.18rem]">
+              <p className="mt-5 max-w-[38ch] text-[1.08rem] leading-[1.52] text-parchment md:mt-6 md:text-[1.16rem]">
                 {CHURCH.welcomeMessage}
               </p>
             </div>
@@ -228,10 +228,10 @@ export default function App() {
                 href={CHURCH.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[50px] select-none items-center justify-center gap-2 rounded-full bg-ivory px-6 py-3 text-[0.96rem] font-bold text-obsidian transition-[transform,background-color] duration-150 ease-[var(--ease-poster)] hover:bg-parchment active:scale-[0.97]"
+                className="inline-flex min-h-[50px] select-none items-center justify-center gap-2 rounded-full bg-ivory px-6 py-3 text-[0.96rem] font-bold tracking-[0.02em] text-obsidian transition-[transform,background-color] duration-150 ease-[var(--ease-poster)] hover:bg-parchment active:scale-[0.97]"
               >
                 <Navigation className="h-[18px] w-[18px]" aria-hidden="true" />
-                <span>Get Directions</span>
+                <span>LOCATE ON MAP</span>
               </a>
 
               <button
@@ -245,47 +245,77 @@ export default function App() {
             </div>
           </div>
 
-          {/* Right Crest & Location Pass Card */}
-          <div className="reveal-2 flex flex-col justify-between rounded-[24px] bg-burgundy p-7 text-ivory md:col-span-5 md:p-8">
-            <div className="flex items-start justify-between gap-4">
-              <div className="h-[88px] w-[88px] shrink-0 rounded-full bg-white p-[3px] md:h-[100px] md:w-[100px]">
-                <img
-                  src="/logo.png"
-                  alt={`${CHURCH.fullName} official crest`}
-                  width={408}
-                  height={408}
-                  decoding="async"
-                  className="h-full w-full rounded-full object-contain"
-                />
-              </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3.5 py-1.5 text-[0.82rem] font-bold text-gold">
+          {/* Church Congregation Photo */}
+          <figure className="reveal-2 order-1 m-0 overflow-hidden rounded-[24px] border border-ivory/12 bg-obsidian-soft md:order-2 md:col-span-6">
+            <div className="aspect-[7/5] w-full overflow-hidden">
+              <img
+                src="/grbc.jpg"
+                alt={`Congregation worshipping at ${CHURCH.fullName}`}
+                width={1400}
+                height={1000}
+                fetchPriority="high"
+                decoding="async"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          </figure>
+        </section>
+
+        {/* Crest & Location Pass Strip */}
+        <section
+          aria-label="Church address and location"
+          className="reveal-2 mt-6 flex flex-col gap-6 rounded-[24px] bg-burgundy p-6 text-ivory md:mt-8 md:flex-row md:items-center md:justify-between md:gap-8 md:p-8"
+        >
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+            <div className="h-[72px] w-[72px] shrink-0 rounded-full bg-white p-[3px] md:h-[84px] md:w-[84px]">
+              <img
+                src="/logo.png"
+                alt={`${CHURCH.fullName} official crest`}
+                width={408}
+                height={408}
+                decoding="async"
+                className="h-full w-full rounded-full object-contain"
+              />
+            </div>
+
+            <div className="min-w-0">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/20 px-3 py-1 text-[0.8rem] font-bold text-gold">
                 <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                 {CHURCH.locationLabel}
               </span>
-            </div>
-
-            <div className="mt-8">
-              <address className="m-0 text-[1.06rem] leading-[1.52] not-italic text-ivory">
+              <address className="m-0 mt-2.5 max-w-[56ch] text-[1.02rem] leading-[1.52] not-italic text-ivory md:text-[1.06rem]">
                 {CHURCH.address}
               </address>
-
-              <button
-                type="button"
-                onClick={() =>
-                  handleCopy("address-hero", CHURCH.address, "Church address copied")
-                }
-                className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gold px-4 py-2 text-[0.9rem] font-bold text-obsidian transition-[transform,background-color] duration-150 ease-[var(--ease-poster)] hover:bg-gold-hover active:scale-[0.96]"
-              >
-                {copiedKey === "address-hero" ? (
-                  <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                ) : (
-                  <Copy className="h-4 w-4" aria-hidden="true" />
-                )}
-                <span>
-                  {copiedKey === "address-hero" ? "Address Copied" : "Copy Address"}
-                </span>
-              </button>
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() =>
+                handleCopy("address-hero", CHURCH.address, "Church address copied")
+              }
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-[0.9rem] font-bold text-obsidian transition-[transform,background-color] duration-150 ease-[var(--ease-poster)] hover:bg-gold-hover active:scale-[0.96]"
+            >
+              {copiedKey === "address-hero" ? (
+                <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+              ) : (
+                <Copy className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span>
+                {copiedKey === "address-hero" ? "Address Copied" : "Copy Address"}
+              </span>
+            </button>
+
+            <a
+              href={CHURCH.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-ivory/35 px-5 py-2.5 text-[0.9rem] font-bold tracking-[0.02em] text-ivory transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-poster)] hover:border-ivory hover:bg-ivory/12 active:scale-[0.96]"
+            >
+              <Navigation className="h-4 w-4" aria-hidden="true" />
+              <span>LOCATE ON MAP</span>
+            </a>
           </div>
         </section>
 
@@ -496,6 +526,29 @@ export default function App() {
             <ArrowUp className="h-4 w-4" aria-hidden="true" />
             <span>Back to top</span>
           </a>
+        </div>
+
+        <div className="mx-auto mt-6 w-full max-w-[1160px] border-t border-ivory/8 px-[max(20px,env(safe-area-inset-left,0px))] pr-[max(20px,env(safe-area-inset-right,0px))] pt-5 text-center">
+          <p className="m-0 text-[0.86rem] text-[#c8c1b4]">
+            Built by{" "}
+            <a
+              href="https://okefolahan-olamide.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="professeur-link"
+            >
+              <span className="professeur-roll">
+                <span className="professeur-roll__main">Professeur</span>
+                <span className="professeur-roll__alt" aria-hidden="true">
+                  Professeur
+                </span>
+              </span>
+              <ArrowUpRight
+                className="professeur-arrow h-3.5 w-3.5 shrink-0"
+                aria-hidden="true"
+              />
+            </a>
+          </p>
         </div>
       </footer>
 

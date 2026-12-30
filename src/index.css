@@ -83,6 +83,91 @@
   animation: tileRise 580ms 120ms var(--ease-poster) both;
 }
 
+/* Signature credit link — vertical text roll + gold sweep + gliding arrow */
+.professeur-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--color-gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+  padding-bottom: 2px;
+  transition: color 180ms var(--ease-poster), transform 140ms var(--ease-poster);
+}
+
+.professeur-link:active {
+  transform: scale(0.97);
+}
+
+.professeur-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background-color: var(--color-gold);
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 240ms var(--ease-poster),
+    background-color 180ms var(--ease-poster);
+}
+
+.professeur-roll {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.professeur-roll > span {
+  grid-area: 1 / 1;
+  display: block;
+  transition: transform 260ms var(--ease-poster), opacity 220ms var(--ease-poster);
+}
+
+.professeur-roll__alt {
+  color: var(--color-ivory);
+  transform: translateY(105%);
+  opacity: 0;
+}
+
+.professeur-arrow {
+  transition: transform 240ms var(--ease-poster), color 180ms var(--ease-poster);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .professeur-link::after {
+    transform: scaleX(0.32);
+  }
+
+  .professeur-link:hover::after,
+  .professeur-link:focus-visible::after {
+    transform: scaleX(1);
+    background-color: var(--color-ivory);
+  }
+
+  .professeur-link:hover .professeur-roll__main,
+  .professeur-link:focus-visible .professeur-roll__main {
+    transform: translateY(-105%);
+    opacity: 0;
+  }
+
+  .professeur-link:hover .professeur-roll__alt,
+  .professeur-link:focus-visible .professeur-roll__alt {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .professeur-link:hover .professeur-arrow,
+  .professeur-link:focus-visible .professeur-arrow {
+    color: var(--color-ivory);
+    transform: translate(2px, -2px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -92,6 +177,21 @@
   .reveal-2,
   .reveal-3 {
     animation: none;
+  }
+
+  .professeur-roll__alt {
+    display: none;
+  }
+
+  .professeur-link:hover .professeur-roll__main,
+  .professeur-link:focus-visible .professeur-roll__main {
+    transform: none;
+    opacity: 1;
+  }
+
+  .professeur-link:hover .professeur-arrow,
+  .professeur-link:focus-visible .professeur-arrow {
+    transform: none;
   }
 
   *,
