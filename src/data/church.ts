@@ -13,6 +13,13 @@ export interface PhoneNumber {
   tel: string;
 }
 
+export interface BankAccount {
+  id: string;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
+}
+
 export const CHURCH = {
   name: "Golden Rule Baptist Church",
   fullName: "Golden Rule Baptist Church, Alagbado",
@@ -30,6 +37,20 @@ export const CHURCH = {
     { display: "+234 803 940 6869", tel: "+2348039406869" },
     { display: "+234 803 430 3057", tel: "+2348034303057" },
   ] satisfies PhoneNumber[],
+  bankAccounts: [
+    {
+      id: "fidelity",
+      bankName: "Fidelity Bank",
+      accountNumber: "4110140213",
+      accountName: "Golden Rule Baptist Church",
+    },
+    {
+      id: "firstbank",
+      bankName: "FirstBank",
+      accountNumber: "2022369037",
+      accountName: "Golden Rule Baptist Church",
+    },
+  ] satisfies BankAccount[],
   socials: [
     {
       platform: "youtube",

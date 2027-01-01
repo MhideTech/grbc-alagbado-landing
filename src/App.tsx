@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Landmark,
   Mail,
   MapPin,
   Navigation,
@@ -519,6 +520,113 @@ export default function App() {
                 <span>Download Contact Card</span>
               </button>
             </div>
+          </div>
+        </section>
+
+        {/* Ways to Give */}
+        <section
+          id="give"
+          aria-labelledby="give-heading"
+          className="mt-12 md:mt-16"
+        >
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+            <h2
+              id="give-heading"
+              className="m-0 font-display text-[clamp(1.65rem,4.5vw,2.3rem)] font-bold leading-tight tracking-[-0.025em] text-ivory"
+            >
+              Ways to Give
+            </h2>
+            <p className="m-0 text-[0.96rem] text-[#d6cfc2]">
+              Tap copy to paste directly into your bank app.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {CHURCH.bankAccounts.map((account, index) => {
+              const copyId = `bank-${account.id}`;
+              const isCopied = copiedKey === copyId;
+              const isLightCard = index === 0;
+
+              return (
+                <div
+                  key={account.id}
+                  className={`flex flex-col justify-between gap-6 rounded-[24px] p-6 md:p-8 ${
+                    isLightCard
+                      ? "bg-parchment text-obsidian"
+                      : "bg-burgundy text-ivory"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${
+                          isLightCard
+                            ? "bg-burgundy text-ivory"
+                            : "bg-gold text-obsidian"
+                        }`}
+                      >
+                        <Landmark className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h3 className="m-0 font-display text-[1.35rem] font-bold leading-tight tracking-[-0.02em]">
+                          {account.bankName}
+                        </h3>
+                        <p
+                          className={`m-0 mt-0.5 text-[0.88rem] font-medium ${
+                            isLightCard ? "text-[#4d463f]" : "text-parchment/90"
+                          }`}
+                        >
+                          {account.accountName}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                      <span
+                        className={`block text-[0.76rem] font-bold uppercase tracking-[0.08em] ${
+                          isLightCard ? "text-[#5a5147]" : "text-gold"
+                        }`}
+                      >
+                        Account Number
+                      </span>
+                      <span className="mt-1 block font-display text-[clamp(1.65rem,6vw,2.2rem)] font-extrabold leading-none tracking-[0.03em] tabular-nums">
+                        {account.accountNumber}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleCopy(
+                          copyId,
+                          account.accountNumber,
+                          `${account.bankName} account number copied`
+                        )
+                      }
+                      aria-label={`Copy ${account.bankName} account number ${account.accountNumber}`}
+                      className={`inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-[0.9rem] font-bold transition-[transform,background-color,color] duration-150 ease-[var(--ease-poster)] active:scale-[0.96] ${
+                        isLightCard
+                          ? isCopied
+                            ? "bg-burgundy text-ivory"
+                            : "bg-obsidian text-ivory hover:bg-burgundy"
+                          : isCopied
+                            ? "bg-ivory text-obsidian"
+                            : "bg-gold text-obsidian hover:bg-gold-hover"
+                      }`}
+                    >
+                      {isCopied ? (
+                        <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                      ) : (
+                        <Copy className="h-4 w-4" aria-hidden="true" />
+                      )}
+                      <span>{isCopied ? "Copied" : "Copy Number"}</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
       </main>
